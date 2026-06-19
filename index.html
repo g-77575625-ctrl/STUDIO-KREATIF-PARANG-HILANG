@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pahlawan Kecil - Studio Parang Ilang (PSV Tahun 3)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #1e1b18; /* Dark elegant classroom background */
+        }
+        .title-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Custom scrollbar just in case */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1ebd9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c29b68;
+            border-radius: 10px;
+        }
+        /* Lock screen size to 1366x768 frame */
+        .app-window {
+            width: 1366px;
+            height: 768px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2">
+
+    <!-- Main Fixed Container 1366 x 768 -->
+    <div class="app-window bg-[#fcf8f2] border-4 border-amber-900 rounded-2xl shadow-2xl flex flex-col justify-between relative">
+        
+        <!-- Header Section -->
+        <header class="bg-amber-950 text-amber-50 px-6 py-2.5 border-b-4 border-amber-700 flex justify-between items-center shrink-0">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-500 text-amber-950 p-1.5 rounded-full shadow-inner animate-bounce">
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide title-font">PAHLAWAN KECIL • STUDIO REKABENTUK</h1>
+                    <p class="text-[10px] text-amber-300 font-bold tracking-wider">PSV TAHUN 3 • UNIT 5: KRAF TRADISIONAL (PARANG ILANG)</p>
+                </div>
+            </div>
+            
+            <!-- Quick Navigation & Audio Toggle -->
+            <div class="flex items-center space-x-3">
+                <a href="kuiz.html" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shadow-md">
+                    <i class="fa-solid fa-gamepad"></i> Buka Kuiz Minda (Aplikasi Sisi)
+                </a>
+                <button onclick="playClickSound(); toggleMute();" id="btn-mute" class="bg-amber-900 hover:bg-amber-800 text-amber-100 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-volume-high" id="mute-icon"></i> <span id="mute-text">Bunyi On</span>
+                </button>
+                <div class="bg-amber-900 px-3 py-1.5 rounded-lg text-[10px] font-bold border border-amber-700 text-amber-400">
+                    KSSR SEMAKAN
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Wrapper (Fills 1366x768 cleanly without scrollbars) -->
+        <div class="flex-grow p-4 flex flex-col justify-between overflow-hidden">
+            
+            <!-- Top Controls and Navigation Tab Row -->
+            <div class="bg-white rounded-xl p-3 shadow-sm border border-amber-100 flex justify-between items-center mb-3 shrink-0">
+                <div class="flex items-center gap-3">
+                    <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Aktiviti Seni Kreatif</span>
+                    <h2 class="text-base font-bold text-amber-950 title-font">Mari Belajar &amp; Bina Parang Ilang Impian Anda!</h2>
+                </div>
+                
+                <!-- Simple Tab Switcher -->
+                <div class="flex gap-2">
+                    <button onclick="switchTab('penerokaan')" id="tab-penerokaan" class="tab-btn px-4 py-1.5 rounded-lg font-bold text-xs transition-all flex items-center gap-1.5 bg-amber-600 text-white shadow-sm">
+                        <i class="fa-solid fa-compass"></i> 1. Terokai Bahasa Seni Visual
+                    </button>
+                    <button onclick="switchTab('studio')" id="tab-studio" class="tab-btn px-4 py-1.5 rounded-lg font-bold text-xs transition-all flex items-center gap-1.5 bg-amber-50 text-amber-800 hover:bg-amber-100">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> 2. Studio Reka Bentuk Kraf
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: PENEROKAAN (TEORI) -->
+            <section id="content-penerokaan" class="tab-content block flex-grow h-[490px] overflow-hidden">
+                <div class="grid grid-cols-12 gap-4 h-full">
+                    
+                    <!-- Left: Interactive Diagram -->
+                    <div class="col-span-7 bg-white p-4 rounded-xl shadow-sm border border-amber-100 flex flex-col justify-between h-full">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-sm font-bold text-amber-900 flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i> Rajah Interaktif Parang Ilang
+                            </h3>
+                            <span class="text-[10px] text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded animate-pulse">Klik butang nombor merah!</span>
+                        </div>
+
+                        <!-- Main SVG Graphic -->
+                        <div class="relative bg-stone-50 rounded-lg p-2 border border-slate-200 flex items-center justify-center h-[340px] shadow-inner overflow-hidden">
+                            <svg id="diagram-svg" viewBox="0 0 500 240" class="w-full h-full max-h-[320px]">
+                                <defs>
+                                    <pattern id="wooden-hilt" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                                        <rect width="10" height="10" fill="#a16207" />
+                                        <line x1="0" y1="0" x2="0" y2="10" stroke="#78350f" stroke-width="2" />
+                                    </pattern>
+                                    <pattern id="woven-sheath" width="20" height="10" patternUnits="userSpaceOnUse">
+                                        <rect width="20" height="10" fill="#d97706" />
+                                        <line x1="0" y1="0" x2="10" y2="10" stroke="#b45309" stroke-width="1.5" />
+                                        <line x1="10" y1="10" x2="20" y2="0" stroke="#b45309" stroke-width="1.5" />
+                                    </pattern>
+                                    <pattern id="metal-engrave" width="15" height="15" patternUnits="userSpaceOnUse">
+                                        <rect width="15" height="15" fill="#94a3b8" />
+                                        <circle cx="7.5" cy="7.5" r="3" fill="none" stroke="#475569" stroke-width="1" />
+                                    </pattern>
+                                </defs>
+
+                                <g filter="blur(4px)" opacity="0.15">
+                                    <path d="M 50 160 L 150 165 L 350 180 Q 400 185, 410 170 L 415 155 L 350 160 L 150 150 Z" fill="#000" />
+                                </g>
+
+                                <!-- MATA PARANG (Blade) -->
+                                <path id="svg-meta-blade" d="M 120 120 Q 220 110, 360 110 Q 400 110, 420 90 L 410 130 Q 380 140, 300 140 L 120 130 Z" fill="url(#metal-engrave)" stroke="#334155" stroke-width="2" />
+                                
+                                <!-- HULU PARANG (Hilt/Handle) -->
+                                <path d="M 60 140 Q 40 160, 30 150 Q 20 130, 45 110 Q 55 100, 70 110 L 120 120 L 120 130 Z" fill="url(#wooden-hilt)" stroke="#451a03" stroke-width="2" />
+                                <path d="M 30 150 C 20 170, 15 190, 25 200 C 35 190, 30 170, 40 155 Z" fill="#991b1b" opacity="0.9" />
+                                <path d="M 25 145 C 10 160, 5 180, 12 195 C 22 180, 18 160, 28 150 Z" fill="#1e293b" opacity="0.8" />
+
+                                <!-- SARUNG PARANG -->
+                                <g id="svg-sarung-group" transform="translate(40, 50)">
+                                    <path d="M 100 120 Q 200 115, 340 100 Q 370 95, 390 110 L 375 130 Q 340 115, 200 130 L 100 130 Z" fill="url(#woven-sheath)" stroke="#78350f" stroke-width="2" />
+                                    <rect x="140" y="118" width="10" height="12" fill="#fef08a" stroke="#ca8a04" stroke-width="1" />
+                                    <rect x="200" y="116" width="10" height="12" fill="#fef08a" stroke="#ca8a04" stroke-width="1" />
+                                    <rect x="260" y="112" width="10" height="12" fill="#fef08a" stroke="#ca8a04" stroke-width="1" />
+                                    <rect x="320" y="106" width="10" height="13" fill="#fef08a" stroke="#ca8a04" stroke-width="1" />
+                                    <path d="M 350 115 Q 360 160, 370 180" stroke="#b45309" stroke-width="2" fill="none" />
+                                    <circle cx="370" cy="180" r="6" fill="#ef4444" />
+                                    <circle cx="365" cy="160" r="4" fill="#facc15" />
+                                    <circle cx="358" cy="140" r="5" fill="#3b82f6" />
+                                </g>
+                            </svg>
+
+                            <!-- HOTSPOTS (Interaktif) -->
+                            <button onclick="showTeori('jalinan')" class="absolute top-[52%] left-[18%] group focus:outline-none">
+                                <span class="absolute inline-flex h-5 w-5 animate-ping rounded-full bg-red-400 opacity-75"></span>
+                                <span class="relative flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-white text-[10px] font-bold">1</span>
+                            </button>
+
+                            <button onclick="showTeori('bentuk')" class="absolute top-[48%] left-[50%] group focus:outline-none">
+                                <span class="absolute inline-flex h-5 w-5 animate-ping rounded-full bg-blue-400 opacity-75"></span>
+                                <span class="relative flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white text-[10px] font-bold">2</span>
+                            </button>
+
+                            <button onclick="showTeori('imbangan')" class="absolute top-[28%] left-[78%] group focus:outline-none">
+                                <span class="absolute inline-flex h-5 w-5 animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-white text-[10px] font-bold">3</span>
+                            </button>
+
+                            <button onclick="showTeori('kepelbagaian')" class="absolute top-[68%] left-[72%] group focus:outline-none">
+                                <span class="absolute inline-flex h-5 w-5 animate-ping rounded-full bg-purple-400 opacity-75"></span>
+                                <span class="relative flex h-5 w-5 items-center justify-center rounded-full bg-purple-600 text-white text-[10px] font-bold">4</span>
+                            </button>
+                        </div>
+
+                        <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200">
+                            <p class="text-[11px] text-amber-950 font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-lightbulb"></i> Info Warisan
+                            </p>
+                            <p class="text-[10px] text-amber-900 leading-relaxed mt-0.5">
+                                Parang Ilang ialah kraf warisan turun-temurun yang digunakan semasa tarian pahlawan Ngajat, upacara rasmi adat istiadat, serta perhiasan rumah bernilai tinggi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Explanatory Content Card -->
+                    <div class="col-span-5 flex flex-col justify-between h-full">
+                        
+                        <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-5 rounded-xl border-2 border-amber-200 flex-grow overflow-y-auto">
+                            <div id="info-default" class="h-full flex flex-col justify-center items-center text-center p-2">
+                                <div class="bg-amber-100 text-amber-800 p-3 rounded-full mb-3">
+                                    <i class="fa-solid fa-hand-pointer text-2xl animate-pulse"></i>
+                                </div>
+                                <h4 class="text-sm font-bold text-amber-950 title-font">Sila Tekan Nombor Berkelip di Rajah</h4>
+                                <p class="text-xs text-slate-600 mt-1.5 max-w-xs">
+                                    Murid akan diterangkan dengan jelas tentang Bahasa Seni Visual utama yang terdapat pada sebilah kraf parang ini.
+                                </p>
+                            </div>
+
+                            <!-- Info: JALINAN SENTUH -->
+                            <div id="info-jalinan" class="hidden space-y-2">
+                                <span class="bg-red-100 text-red-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Bahasa Seni 1</span>
+                                <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-fingerprint text-red-600"></i> JALINAN (Sentuh)
+                                </h4>
+                                <hr class="border-red-200">
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <strong>Jalinan sentuh</strong> ialah permukaan yang kasar, berukir, atau beralun yang boleh dirasai secara fizikal melalui deria sentuhan. Pada Parang Ilang:
+                                </p>
+                                <ul class="list-disc pl-4 text-xs text-slate-600 space-y-1">
+                                   <li><strong>Ukiran Kasar Hulu:</strong> Hulu parang diukir dengan ukiran tradisional supaya tangan tidak licin dan selamat semasa pahlawan memegangnya.</li>
+                                   <li><strong>Simpai Rotan:</strong> Lilitan simpulan rotan pada badan sarung menimbulkan permukaan bergeligi kasar yang bernilai estetik.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Info: BENTUK KONKRIT -->
+                            <div id="info-bentuk" class="hidden space-y-2">
+                                <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Bahasa Seni 2</span>
+                                <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-cube text-blue-600"></i> BENTUK (Konkrit)
+                                </h4>
+                                <hr class="border-blue-200">
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <strong>Bentuk konkrit</strong> bermaksud sebarang objek fizikal tiga dimensi (3D) yang nyata, boleh dipegang dari pelbagai sudut, serta mempunyai isi padu dan ruang.
+                                </p>
+                                <ul class="list-disc pl-4 text-xs text-slate-600 space-y-1">
+                                   <li>Parang Ilang digolongkan sebagai **bentuk konkrit** kerana ia merupakan kraf tangan fizikal sebenar (bukan sekadar lukisan flat 2D).</li>
+                                   <li>Ia mempunyai berat, dimensi lebar, ketebalan logam dan panjang.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Info: IMBANGAN -->
+                            <div id="info-imbangan" class="hidden space-y-2">
+                                <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Bahasa Seni 3</span>
+                                <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-scale-balanced text-emerald-600"></i> IMBANGAN (Tidak Simetri)
+                                </h4>
+                                <hr class="border-emerald-200">
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <strong>Imbangan tidak simetri</strong> wujud apabila reka letak hiasan atau struktur kiri dan kanan objek tidak sama, tetapi masih kelihatan seimbang dari sudut berat visual.
+                                </p>
+                                <ul class="list-disc pl-4 text-xs text-slate-600 space-y-1">
+                                   <li>Mata Parang Ilang direka secara **asimetri** (sebelah lurus, sebelah lagi melengkung).</li>
+                                   <li>Kedudukan anyaman sarung dan lilitan aksesoris yang condong mewujudkan keseimbangan visual dinamik yang sangat unik.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Info: KEPELBAGAIAN -->
+                            <div id="info-kepelbagaian" class="hidden space-y-2">
+                                <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Bahasa Seni 4</span>
+                                <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-layer-group text-purple-600"></i> KEPELBAGAIAN (Bahan &amp; Corak)
+                                </h4>
+                                <hr class="border-purple-200">
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <strong>Kepelbagaian</strong> dihasilkan melalui gabungan unsur-unsur seni yang berbeza bagi melahirkan gaya tarikan yang hebat dan tidak membosankan.
+                                </p>
+                                <ul class="list-disc pl-4 text-xs text-slate-600 space-y-1">
+                                   <li>**Pelbagai Bahan:** Mengharmonikan bahan alam semula jadi yang berbeza seperti logam besi, kayu hutan, rotan ditenun, bulu kambing/benang berwarna, dan manik buatan.</li>
+                                   <li>**Pelbagai Ukiran:** Gabungan motif geometri klasik dengan garis melengkung tumbuhan.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Navigation Action helper -->
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 flex items-center justify-between mt-3 shrink-0">
+                            <div class="flex items-center gap-2">
+                                <div class="bg-amber-100 text-amber-800 p-2 rounded-lg text-sm">
+                                    <i class="fa-solid fa-compass"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-slate-800">Selesai Meneroka Teori?</h5>
+                                    <p class="text-[10px] text-slate-500">Kini mari reka bentuk di Studio!</p>
+                                </div>
+                            </div>
+                            <button onclick="switchTab('studio')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] py-2 px-3 rounded-lg shadow-sm transition-all flex items-center gap-1">
+                                Buka Studio Rekaan <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: STUDIO REKA BENTUK (AKTIVITI KREATIF) -->
+            <section id="content-studio" class="tab-content hidden flex-grow h-[490px] overflow-hidden">
+                <div class="grid grid-cols-12 gap-4 h-full">
+                    
+                    <!-- Left Control Panel (Interactive Customizers) -->
+                    <div class="col-span-5 bg-white p-4 rounded-xl shadow-sm border border-amber-100 flex flex-col justify-between h-full overflow-hidden">
+                        <div class="shrink-0">
+                            <h3 class="text-sm font-bold text-amber-900 flex items-center gap-1.5 mb-0.5">
+                                <i class="fa-solid fa-sliders text-amber-700"></i> Panel Rekaan Kreatif Parang
+                            </h3>
+                            <p class="text-[10px] text-slate-500 mb-2">Pilih bahan dan corak hiasan tradisi kraf kegemaran anda.</p>
+                        </div>
+                        
+                        <!-- Configuration Form (Scrollable to fit everything nicely inside 1366x768 height limit) -->
+                        <div class="flex-grow overflow-y-auto space-y-3.5 pr-1">
+                            
+                            <!-- 1. Hulu Selection -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">1. Rekaan Hulu (Kepala Pemegang)</label>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <button onclick="setHulu('kayu')" id="btn-hulu-kayu" class="customize-btn border-2 border-amber-500 bg-amber-50 p-1.5 rounded-lg text-center transition-all">
+                                        <div class="text-[11px] font-bold text-amber-950">Kayu Cendana</div>
+                                        <div class="text-[9px] text-amber-700">Kasar &amp; Tradisional</div>
+                                    </button>
+                                    <button onclick="setHulu('tulang')" id="btn-hulu-tulang" class="customize-btn border-2 border-transparent hover:border-slate-300 bg-slate-50 p-1.5 rounded-lg text-center transition-all">
+                                        <div class="text-[11px] font-bold text-slate-800">Gading Putih</div>
+                                        <div class="text-[9px] text-slate-500">Ukiran Sangat Halus</div>
+                                    </button>
+                                    <button onclick="setHulu('emas')" id="btn-hulu-emas" class="customize-btn border-2 border-transparent hover:border-slate-300 bg-amber-50/30 p-1.5 rounded-lg text-center transition-all">
+                                        <div class="text-[11px] font-bold text-amber-600">Emas Diraja</div>
+                                        <div class="text-[9px] text-amber-800">Pahlawan Agung</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 2. Mata Blade Motif -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">2. Motif Ukiran Mata Besi</label>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <button onclick="setMata('kosong')" id="btn-mata-kosong" class="customize-btn border-2 border-amber-500 bg-amber-50 p-1.5 rounded-lg text-center transition-all">
+                                        <div class="text-[11px] font-bold text-slate-800">Besi Klasik</div>
+                                        <div class="text-[9px] text-slate-500">Kosong Mengilat</div>
+                                    </button>
+                                    <button onclick="setMata('pucuk')" id="btn-mata-pucuk" class="customize-btn border-2 border-transparent hover:border-slate-300 bg-slate-50 p-1.5 rounded-lg text-center transition-all">
+                                        <div class="text-[11px] font-bold text-slate-800">Pucuk Rebung</div>
+                                        <div class="text-[9px] text-slate-500">Garis Geometri</div>
+                                    </button>
+                                    <button onclick="setMata('awan')" id="btn-mata-awan" class="customize-btn border-2 border-transparent hover:border-slate-300 bg-slate-50 p-1.5 rounded-lg text-center transition-all">
+                                        <div class="text-[11px] font-bold text-slate-800">Awan Larut</div>
+                                        <div class="text-[9px] text-slate-500">Lingkaran Daun</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 3. Sarung Wood Color -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">3. Warna Kayu Sarung</label>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <button onclick="setSarung('merah')" id="btn-sarung-merah" class="customize-btn border-2 border-amber-500 bg-amber-50 p-1 rounded-lg text-center transition-all flex flex-col items-center">
+                                        <div class="w-3.5 h-3.5 rounded-full bg-red-800 mb-0.5"></div>
+                                        <div class="text-[10px] font-bold text-slate-800">Merah Kayu</div>
+                                    </button>
+                                    <button onclick="setSarung('coklat')" id="btn-sarung-coklat" class="customize-btn border-2 border-transparent hover:border-slate-300 bg-slate-50 p-1 rounded-lg text-center transition-all flex flex-col items-center">
+                                        <div class="w-3.5 h-3.5 rounded-full bg-amber-900 mb-0.5"></div>
+                                        <div class="text-[10px] font-bold text-slate-800">Coklat Rimba</div>
+                                    </button>
+                                    <button onclick="setSarung('hitam')" id="btn-sarung-hitam" class="customize-btn border-2 border-transparent hover:border-slate-300 bg-slate-50 p-1 rounded-lg text-center transition-all flex flex-col items-center">
+                                        <div class="w-3.5 h-3.5 rounded-full bg-zinc-900 mb-0.5"></div>
+                                        <div class="text-[10px] font-bold text-slate-800">Hitam Perkasa</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 4. Simpai Binding Style -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">4. Bilangan Simpai Rotan (Sarung)</label>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <button onclick="setSimpai(3)" id="btn-simpai-3" class="customize-btn border-2 border-transparent hover:border-slate-300 bg-slate-50 p-1.5 rounded-lg text-center transition-all">
+                                        <div class="text-[11px] font-bold text-slate-800">3 Jalur Simpai</div>
+                                        <div class="text-[9px] text-slate-500">Gaya Klasik Ringkas</div>
+                                    </button>
+                                    <button onclick="setSimpai(5)" id="btn-simpai-5" class="customize-btn border-2 border-amber-500 bg-amber-50 p-1.5 rounded-lg text-center transition-all">
+                                        <div class="text-[11px] font-bold text-slate-800">5 Jalur Simpai</div>
+                                        <div class="text-[9px] text-slate-500">Cadangan Tradisi</div>
+                                    </button>
+                                    <button onclick="setSimpai(7)" id="btn-simpai-7" class="customize-btn border-2 border-transparent hover:border-slate-300 bg-slate-50 p-1.5 rounded-lg text-center transition-all">
+                                        <div class="text-[11px] font-bold text-slate-800">7 Jalur Simpai</div>
+                                        <div class="text-[9px] text-slate-500">Mewah &amp; Eksklusif</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 5. Tassel Wool Hair Color -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">5. Warna Hiasan Bulu/Rambut Hulu</label>
+                                <div class="flex gap-2">
+                                    <button onclick="setBulu('#dc2626')" id="btn-bulu-red" class="customize-btn-bulu border-2 border-amber-600 w-7 h-7 rounded-full bg-red-600 transition-all transform scale-110"></button>
+                                    <button onclick="setBulu('#facc15')" id="btn-bulu-yellow" class="customize-btn-bulu border-2 border-transparent hover:scale-105 w-7 h-7 rounded-full bg-yellow-400 transition-all"></button>
+                                    <button onclick="setBulu('#ffffff')" id="btn-bulu-white" class="customize-btn-bulu border border-slate-300 hover:scale-105 w-7 h-7 rounded-full bg-white transition-all"></button>
+                                    <button onclick="setBulu('#1e293b')" id="btn-bulu-dark" class="customize-btn-bulu border-2 border-transparent hover:scale-105 w-7 h-7 rounded-full bg-slate-800 transition-all"></button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Reset & Randomizer Action -->
+                        <div class="flex gap-1.5 pt-2 border-t border-slate-100 shrink-0">
+                            <button onclick="randomizeDesign()" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs py-2 rounded-lg transition-all flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-dice"></i> Rekaan Rawak
+                            </button>
+                            <button onclick="resetDesign()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-2 rounded-lg transition-all">
+                                Set Semula
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Display & Analysis Panel -->
+                    <div class="col-span-7 flex flex-col justify-between h-full overflow-hidden">
+                        
+                        <!-- Live Preview Frame -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-amber-100 flex-grow flex flex-col justify-between h-[310px]">
+                            <div class="flex justify-between items-center mb-1 shrink-0">
+                                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wide">
+                                    <i class="fa-solid fa-image text-amber-600"></i> Hasil Karya Digital Anda (Bentuk Konkrit)
+                                </h4>
+                                <span class="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">Sedia</span>
+                            </div>
+
+                            <!-- Main Live SVG Rendering -->
+                            <div class="relative bg-gradient-to-b from-amber-50/20 to-orange-100/20 rounded-xl p-4 border-2 border-dashed border-amber-200 flex items-center justify-center h-[210px] shadow-inner overflow-hidden">
+                                
+                                <svg id="live-canvas-svg" viewBox="0 0 600 240" class="w-full h-full max-h-[200px]">
+                                    <defs>
+                                        <!-- Dynamic Patterns based on selections -->
+                                        <pattern id="pat-hulu-wood" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                                            <rect width="12" height="12" fill="#854d0e" />
+                                            <line x1="0" y1="0" x2="0" y2="12" stroke="#451a03" stroke-width="2.5" />
+                                        </pattern>
+                                        <pattern id="pat-hulu-bone" width="15" height="15" patternUnits="userSpaceOnUse">
+                                            <rect width="15" height="15" fill="#f8fafc" />
+                                            <path d="M 0,7.5 L 15,7.5" stroke="#cbd5e1" stroke-width="1.5" />
+                                            <circle cx="7.5" cy="7.5" r="2" fill="#94a3b8" />
+                                        </pattern>
+                                        <pattern id="pat-hulu-gold" width="20" height="20" patternUnits="userSpaceOnUse">
+                                            <rect width="20" height="20" fill="#eab308" />
+                                            <circle cx="10" cy="10" r="6" fill="none" stroke="#ca8a04" stroke-width="2" />
+                                            <path d="M 0 0 L 20 20 M 20 0 L 0 20" stroke="#ca8a04" stroke-width="1" />
+                                        </pattern>
+
+                                        <!-- Blade Patterns -->
+                                        <pattern id="pat-blade-pucuk" width="20" height="40" patternUnits="userSpaceOnUse">
+                                            <rect width="20" height="40" fill="#cbd5e1" />
+                                            <path d="M 0 40 L 10 0 L 20 40 Z" fill="none" stroke="#475569" stroke-width="1.5" />
+                                            <path d="M 5 40 L 10 20 L 15 40 Z" fill="#64748b" opacity="0.3" />
+                                        </pattern>
+                                        <pattern id="pat-blade-awan" width="30" height="30" patternUnits="userSpaceOnUse">
+                                            <rect width="30" height="30" fill="#cbd5e1" />
+                                            <path d="M 0 15 Q 7.5 7.5, 15 15 Q 22.5 22.5, 30 15" fill="none" stroke="#334155" stroke-width="1.5" />
+                                            <path d="M 0 30 Q 7.5 22.5, 15 30 Q 22.5 37.5, 30 30" fill="none" stroke="#334155" stroke-width="1" />
+                                        </pattern>
+
+                                        <!-- Sheath motifs -->
+                                        <pattern id="pat-sheath-carve" width="40" height="40" patternUnits="userSpaceOnUse">
+                                            <line x1="0" y1="20" x2="40" y2="20" stroke="#451a03" stroke-width="1.5" />
+                                            <path d="M 10 10 C 20 5, 20 35, 30 30" fill="none" stroke="#78350f" stroke-width="1.5" />
+                                        </pattern>
+                                    </defs>
+
+                                    <!-- Outer Shadow -->
+                                    <g filter="blur(6px)" opacity="0.2">
+                                        <path d="M 100 200 Q 250 180, 500 140 L 490 190 Q 250 220, 100 220 Z" fill="#000" />
+                                    </g>
+
+                                    <!-- LIVE MATA PARANG (Blade) -->
+                                    <path id="live-blade" d="M 150 130 Q 280 110, 480 110 Q 520 110, 540 85 L 530 140 Q 480 155, 360 155 L 150 142 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2.5" />
+
+                                    <!-- LIVE HULU PARANG -->
+                                    <path id="live-hulu" d="M 70 155 Q 50 175, 35 160 Q 25 140, 55 120 Q 70 105, 90 120 L 150 130 L 150 142 Z" fill="url(#pat-hulu-wood)" stroke="#451a03" stroke-width="2" />
+                                    
+                                    <!-- Decorative hair/tassels (Dynamic Color) -->
+                                    <g id="live-tassels">
+                                        <path id="live-bulu-1" d="M 35 160 C 15 190, 8 220, 20 240 C 35 220, 28 190, 42 165 Z" fill="#dc2626" opacity="0.9" />
+                                        <path id="live-bulu-2" d="M 28 152 C 5 180, -2 210, 8 230 C 20 210, 14 180, 25 158 Z" fill="#1e293b" opacity="0.7" />
+                                    </g>
+
+                                    <!-- LIVE SARUNG PARANG -->
+                                    <g transform="translate(40, 50)">
+                                        <!-- Base wood cover -->
+                                        <path id="live-sarung" d="M 110 125 Q 240 115, 420 95 Q 460 90, 480 110 L 460 135 Q 420 115, 240 135 L 110 135 Z" fill="#78350f" stroke="#451a03" stroke-width="2" />
+                                        
+                                        <!-- Decorative carve overlay -->
+                                        <path d="M 110 125 Q 240 115, 420 95 Q 460 90, 480 110 L 460 135 Q 420 115, 240 135 L 110 135 Z" fill="url(#pat-sheath-carve)" opacity="0.3" pointer-events="none" />
+
+                                        <!-- Dynamic Simpai (Rattan bindings) Container -->
+                                        <g id="live-simpai-container">
+                                            <!-- Injected dynamically by JS -->
+                                        </g>
+
+                                        <!-- Hanging accessories -->
+                                        <g id="live-accessories">
+                                            <path d="M 430 110 Q 440 170, 450 195" stroke="#451a03" stroke-width="1.5" fill="none" />
+                                            <circle cx="450" cy="195" r="7" fill="#dc2626" />
+                                            <circle cx="445" cy="165" r="5" fill="#facc15" />
+                                            <circle cx="438" cy="140" r="5" fill="#2563eb" />
+                                            
+                                            <path d="M 240 132 L 240 180" stroke="#451a03" stroke-width="1.5" fill="none" />
+                                            <polygon points="235,180 245,180 240,195" fill="#facc15" />
+                                        </g>
+                                    </g>
+                                </svg>
+
+                                <!-- Analysis Hotspots Overlay -->
+                                <div id="analysis-overlay" class="absolute inset-0 pointer-events-none hidden">
+                                    <div class="absolute top-[52%] left-[10%] bg-red-600 text-white font-bold text-[9px] px-1.5 py-0.5 rounded shadow-md animate-bounce">
+                                        Jalinan (Kasar &amp; Timbul)
+                                    </div>
+                                    <div class="absolute top-[28%] left-[45%] bg-blue-600 text-white font-bold text-[9px] px-1.5 py-0.5 rounded shadow-md animate-bounce">
+                                        Bentuk (Konkrit 3D)
+                                    </div>
+                                    <div class="absolute top-[18%] left-[80%] bg-emerald-600 text-white font-bold text-[9px] px-1.5 py-0.5 rounded shadow-md animate-bounce">
+                                        Imbangan (Tidak Simetri)
+                                    </div>
+                                    <div class="absolute top-[68%] left-[65%] bg-purple-600 text-white font-bold text-[9px] px-1.5 py-0.5 rounded shadow-md animate-bounce">
+                                        Kepelbagaian (Ragam Hiasan)
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Real-time Interactive Analysis Toggle -->
+                            <div class="flex items-center justify-between mt-1 shrink-0">
+                                <button onclick="toggleAnalysis()" id="btn-analysis" class="bg-amber-900 hover:bg-amber-950 text-white font-bold text-[11px] py-1.5 px-3 rounded-lg transition-all flex items-center gap-1 shadow-sm">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="text-analysis">Tunjukkan Analisis Bahasa Seni</span>
+                                </button>
+                                <button onclick="triggerSijil()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] py-1.5 px-3 rounded-lg transition-all flex items-center gap-1 shadow-sm">
+                                    <i class="fa-solid fa-certificate"></i> Cetak Sijil Rekaan
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Visual Art Language explanation -->
+                        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 h-[155px] overflow-hidden flex flex-col justify-between">
+                            <h5 class="text-xs font-bold text-amber-950 flex items-center gap-1 mb-1 shrink-0">
+                                <i class="fa-solid fa-microscope text-amber-700"></i> Penilaian Elemen Bahasa Seni Rupa Rekaan Anda:
+                            </h5>
+                            <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-700 overflow-y-auto flex-grow">
+                                <div class="bg-white p-1.5 rounded border border-amber-100 flex flex-col justify-center">
+                                    <span class="font-bold text-red-700">JALINAN SENTUH:</span> Hulu bermotif <span id="text-desc-hulu" class="font-semibold">Ukiran Kayu Cendana</span> &amp; <span class="font-semibold" id="text-desc-simpai">5 Simpai Rotan</span> kasar pada sarung.
+                                </div>
+                                <div class="bg-white p-1.5 rounded border border-amber-100 flex flex-col justify-center">
+                                    <span class="font-bold text-blue-700">BENTUK KONKRIT:</span> Kraf 3D yang memiliki ruang sebenar, hulu khas, mata hiasan <span id="text-desc-mata" class="font-semibold">Besi Klasik</span>, dan sarung kayu padat.
+                                </div>
+                                <div class="bg-white p-1.5 rounded border border-amber-100 flex flex-col justify-center">
+                                    <span class="font-bold text-emerald-700">IMBANGAN:</span> Keseimbangan tidak simetri dipamerkan oleh struktur bilah condong dengan hiasan berumbai merah.
+                                </div>
+                                <div class="bg-white p-1.5 rounded border border-amber-100 flex flex-col justify-center">
+                                    <span class="font-bold text-purple-700">KEPELBAGAIAN:</span> Harmoni kepelbagaian bahan seperti hiasan bulu <span id="text-desc-bulu" class="font-semibold">merah</span>, manik warna, kayu jati, dan logam besi.
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- MODAL / SIJIL POPUP -->
+        <div id="modal-sijil" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+            <div class="bg-stone-100 max-w-xl w-full rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-800 relative p-5">
+                
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <svg width="100%" height="100%">
+                        <circle cx="50" cy="50" r="5" fill="#facc15"/>
+                        <rect x="150" y="20" width="8" height="8" fill="#ef4444" transform="rotate(45)"/>
+                        <circle cx="300" cy="120" r="6" fill="#3b82f6"/>
+                        <rect x="420" y="80" width="6" height="12" fill="#10b981" transform="rotate(15)"/>
+                    </svg>
+                </div>
+
+                <!-- Certificate design -->
+                <div class="border-2 border-dashed border-amber-500 bg-white p-4 rounded-xl text-center space-y-3">
+                    <div class="flex justify-center">
+                        <i class="fa-solid fa-award text-4xl text-amber-600"></i>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-amber-950 title-font tracking-wide">SIJIL PENGHARGAAN</h3>
+                    <p class="text-[8px] text-slate-500 font-semibold tracking-widest uppercase">Pendidikan Seni Visual KSSR Tahun 3</p>
+                    
+                    <div class="py-1">
+                        <p class="text-[11px] text-slate-500">Sijil ini dengan bangganya dianugerahkan kepada:</p>
+                        <input type="text" id="cert-student-name" placeholder="[ Masukkan Nama Murid Di Sini ]" class="w-full max-w-xs border-b-2 border-slate-300 focus:border-amber-600 outline-none text-center font-bold text-base text-slate-800 py-1 px-2 mt-1 bg-amber-50/20 rounded">
+                    </div>
+
+                    <p class="text-[11px] text-slate-600 max-w-md mx-auto leading-relaxed">
+                        Kerana telah berjaya mereka bentuk dan menganalisis karya kraf tradisional <strong>Parang Ilang</strong> yang kaya dengan Bahasa Seni Visual (Jalinan, Bentuk, Imbangan, dan Kepelbagaian) melalui aktiviti kreatif Unit 5 "Pahlawan Kecil".
+                    </p>
+
+                    <!-- Thumbnail of crafted sword -->
+                    <div class="bg-amber-50 p-2 rounded-xl border border-amber-100 max-w-xs mx-auto flex justify-center">
+                        <svg id="cert-preview-svg" viewBox="0 0 400 150" class="w-full h-auto max-h-[70px]">
+                            <!-- Mirror copy injected here -->
+                        </svg>
+                    </div>
+
+                    <div class="flex justify-between items-end text-left pt-1 px-4">
+                        <div>
+                            <p class="text-[7px] uppercase text-slate-400 font-bold">Disediakan Oleh</p>
+                            <p class="text-[9px] font-bold text-amber-900">Studio Parang Ilang Interaktif</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[7px] uppercase text-slate-400 font-bold">Tarikh Aktiviti</p>
+                            <p class="text-[9px] font-bold text-slate-800" id="cert-date">20 Jun 2026</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Action Buttons -->
+                <div class="flex justify-end space-x-2 mt-3">
+                    <button onclick="printCertificate()" class="bg-amber-800 hover:bg-amber-900 text-white font-bold text-xs py-2 px-3 rounded-lg shadow transition-all flex items-center gap-1">
+                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                    </button>
+                    <button onclick="closeModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2 px-3 rounded-lg transition-all">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bar -->
+        <footer class="bg-amber-950 text-amber-200 px-6 py-1.5 border-t-2 border-amber-700 flex justify-between items-center text-[10px] shrink-0">
+            <p>&copy; 2026 Pendidikan Seni Visual Tahun 3 - Kementerian Pendidikan Malaysia (KSSR Semakan)</p>
+            <p class="font-bold text-amber-400">Dimensi Optimum Kelas KSSR: 1366 X 768</p>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Sound Engine Setup (Tone.js)
+        let isMuted = false;
+        let synth;
+
+        function initSynth() {
+            if (!synth) {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.set({
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.04, decay: 0.08, sustain: 0.2, release: 0.3 }
+                });
+            }
+        }
+
+        function playClickSound() {
+            if (isMuted) return;
+            initSynth();
+            try {
+                synth.triggerAttackRelease("E5", "16n");
+            } catch(e) {}
+        }
+
+        function playSuccessSound() {
+            if (isMuted) return;
+            initSynth();
+            try {
+                const now = Tone.now();
+                synth.triggerAttackRelease("G5", "16n", now);
+                synth.triggerAttackRelease("C6", "8n", now + 0.08);
+            } catch(e) {}
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('mute-icon');
+            const txt = document.getElementById('mute-text');
+            if (isMuted) {
+                icon.className = 'fa-solid fa-volume-xmark';
+                txt.innerText = 'Bunyi Off';
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                txt.innerText = 'Bunyi On';
+                initSynth();
+            }
+        }
+
+        // NAVIGATION TABS LOGIC
+        function switchTab(tabId) {
+            playClickSound();
+            
+            const tabs = ['penerokaan', 'studio'];
+            tabs.forEach(tab => {
+                document.getElementById(`content-${tab}`).classList.add('hidden');
+                document.getElementById(`content-${tab}`).classList.remove('block');
+                
+                const btn = document.getElementById(`tab-${tab}`);
+                btn.className = "tab-btn px-4 py-1.5 rounded-lg font-bold text-xs transition-all flex items-center gap-1.5 bg-amber-50 text-amber-800 hover:bg-amber-100";
+            });
+
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            document.getElementById(`content-${tabId}`).classList.add('block');
+
+            document.getElementById(`tab-${tabId}`).className = "tab-btn px-4 py-1.5 rounded-lg font-bold text-xs transition-all flex items-center gap-1.5 bg-amber-600 text-white shadow-sm";
+        }
+
+        // HOTSPOT THEORY CARD CONTROLLER
+        function showTeori(id) {
+            playClickSound();
+            
+            const theories = ['default', 'jalinan', 'bentuk', 'imbangan', 'kepelbagaian'];
+            theories.forEach(item => {
+                document.getElementById(`info-${item}`).classList.add('hidden');
+            });
+
+            document.getElementById(`info-${id}`).classList.remove('hidden');
+        }
+
+        // CUSTOMIZATION STATE & RENDER ENGINE
+        let currentHulu = 'kayu';
+        let currentMata = 'kosong';
+        let currentSarung = 'merah';
+        let currentSimpaiCount = 5;
+        let currentBuluColor = '#dc2626';
+
+        const optionsMapping = {
+            hulu: {
+                kayu: 'url(#pat-hulu-wood)',
+                tulang: 'url(#pat-hulu-bone)',
+                emas: 'url(#pat-hulu-gold)'
+            },
+            mata: {
+                kosong: '#cbd5e1',
+                pucuk: 'url(#pat-blade-pucuk)',
+                awan: 'url(#pat-blade-awan)'
+            },
+            sarung: {
+                merah: '#991b1b',
+                coklat: '#78350f',
+                hitam: '#18181b'
+            }
+        };
+
+        function updateCanvas() {
+            document.getElementById('live-hulu').setAttribute('fill', optionsMapping.hulu[currentHulu]);
+            document.getElementById('live-blade').setAttribute('fill', optionsMapping.mata[currentMata]);
+            document.getElementById('live-sarung').setAttribute('fill', optionsMapping.sarung[currentSarung]);
+            document.getElementById('live-bulu-1').setAttribute('fill', currentBuluColor);
+
+            const simpaiContainer = document.getElementById('live-simpai-container');
+            simpaiContainer.innerHTML = ''; 
+
+            const totalSimpai = currentSimpaiCount;
+            const startX = 140;
+            const endX = 400;
+            const step = (endX - startX) / (totalSimpai - 1);
+
+            for (let i = 0; i < totalSimpai; i++) {
+                const currentX = startX + (i * step);
+                const currentY = 126 - (i * 1.5);
+                const ringWidth = 8;
+                const ringHeight = 12 + (i * 0.1);
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', currentX);
+                rect.setAttribute('y', currentY);
+                rect.setAttribute('width', ringWidth);
+                rect.setAttribute('height', ringHeight);
+                rect.setAttribute('fill', '#fef08a');
+                rect.setAttribute('stroke', '#ca8a04');
+                rect.setAttribute('stroke-width', '1');
+                rect.setAttribute('rx', '1');
+                simpaiContainer.appendChild(rect);
+            }
+
+            // Update text descriptions
+            document.getElementById('text-desc-hulu').innerText = currentHulu === 'kayu' ? 'Ukiran Kayu Cendana' : currentHulu === 'tulang' ? 'Ukiran Gading Gajah' : 'Ukiran Logam Berkilat';
+            document.getElementById('text-desc-simpai').innerText = `${currentSimpaiCount} Simpai Rotan`;
+            document.getElementById('text-desc-mata').innerText = currentMata === 'kosong' ? 'Besi Klasik' : currentMata === 'pucuk' ? 'motif pucuk rebung' : 'motif awan larut';
+            document.getElementById('text-desc-bulu').innerText = currentBuluColor === '#dc2626' ? 'merah' : currentBuluColor === '#facc15' ? 'kuning' : currentBuluColor === '#ffffff' ? 'putih' : 'hitam';
+        }
+
+        function setHulu(val) {
+            playClickSound();
+            currentHulu = val;
+            ['kayu', 'tulang', 'emas'].forEach(item => {
+                document.getElementById(`btn-hulu-${item}`).className = `customize-btn border-2 ${item === val ? 'border-amber-500 bg-amber-50' : 'border-transparent hover:border-slate-300 bg-slate-50'} p-1.5 rounded-lg text-center transition-all`;
+            });
+            updateCanvas();
+        }
+
+        function setMata(val) {
+            playClickSound();
+            currentMata = val;
+            ['kosong', 'pucuk', 'awan'].forEach(item => {
+                document.getElementById(`btn-mata-${item}`).className = `customize-btn border-2 ${item === val ? 'border-amber-500 bg-amber-50' : 'border-transparent hover:border-slate-300 bg-slate-50'} p-1.5 rounded-lg text-center transition-all`;
+            });
+            updateCanvas();
+        }
+
+        function setSarung(val) {
+            playClickSound();
+            currentSarung = val;
+            ['merah', 'coklat', 'hitam'].forEach(item => {
+                document.getElementById(`btn-sarung-${item}`).className = `customize-btn border-2 ${item === val ? 'border-amber-500 bg-amber-50' : 'border-transparent hover:border-slate-300 bg-slate-50'} p-1 rounded-lg text-center transition-all flex flex-col items-center`;
+            });
+            updateCanvas();
+        }
+
+        function setSimpai(count) {
+            playClickSound();
+            currentSimpaiCount = count;
+            [3, 5, 7].forEach(item => {
+                document.getElementById(`btn-simpai-${item}`).className = `customize-btn border-2 ${item === count ? 'border-amber-500 bg-amber-50' : 'border-transparent hover:border-slate-300 bg-slate-50'} p-1.5 rounded-lg text-center transition-all`;
+            });
+            updateCanvas();
+        }
+
+        function setBulu(color) {
+            playClickSound();
+            currentBuluColor = color;
+
+            const btnColors = {
+                '#dc2626': 'btn-bulu-red',
+                '#facc15': 'btn-bulu-yellow',
+                '#ffffff': 'btn-bulu-white',
+                '#1e293b': 'btn-bulu-dark'
+            };
+
+            Object.keys(btnColors).forEach(key => {
+                const btn = document.getElementById(btnColors[key]);
+                if (key === color) {
+                    btn.className = "customize-btn-bulu border-2 border-amber-600 w-7 h-7 rounded-full transition-all transform scale-110";
+                } else {
+                    btn.className = "customize-btn-bulu border-2 border-transparent hover:scale-105 w-7 h-7 rounded-full transition-all";
+                }
+                btn.style.backgroundColor = key;
+            });
+
+            updateCanvas();
+        }
+
+        function toggleAnalysis() {
+            playClickSound();
+            const overlay = document.getElementById('analysis-overlay');
+            const btn = document.getElementById('btn-analysis');
+            const text = document.getElementById('text-analysis');
+
+            if (overlay.classList.contains('hidden')) {
+                overlay.classList.remove('hidden');
+                btn.className = "bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] py-1.5 px-3 rounded-lg transition-all flex items-center gap-1 shadow-sm";
+                text.innerText = "Sembunyikan Analisis Seni";
+            } else {
+                overlay.classList.add('hidden');
+                btn.className = "bg-amber-900 hover:bg-amber-950 text-white font-bold text-[11px] py-1.5 px-3 rounded-lg transition-all flex items-center gap-1 shadow-sm";
+                text.innerText = "Tunjukkan Analisis Bahasa Seni";
+            }
+        }
+
+        function resetDesign() {
+            playClickSound();
+            setHulu('kayu');
+            setMata('kosong');
+            setSarung('merah');
+            setSimpai(5);
+            setBulu('#dc2626');
+            if (!document.getElementById('analysis-overlay').classList.contains('hidden')) {
+                toggleAnalysis();
+            }
+        }
+
+        function randomizeDesign() {
+            playSuccessSound();
+            const huluTypes = ['kayu', 'tulang', 'emas'];
+            const mataTypes = ['kosong', 'pucuk', 'awan'];
+            const sarungColors = ['merah', 'coklat', 'hitam'];
+            const simpaiCounts = [3, 5, 7];
+            const buluColors = ['#dc2626', '#facc15', '#ffffff', '#1e293b'];
+
+            setHulu(huluTypes[Math.floor(Math.random() * huluTypes.length)]);
+            setMata(mataTypes[Math.floor(Math.random() * mataTypes.length)]);
+            setSarung(sarungColors[Math.floor(Math.random() * sarungColors.length)]);
+            setSimpai(simpaiCounts[Math.floor(Math.random() * simpaiCounts.length)]);
+            setBulu(buluColors[Math.floor(Math.random() * buluColors.length)]);
+        }
+
+        // CERTIFICATE ACTIONS
+        function triggerSijil() {
+            playSuccessSound();
+            document.getElementById('modal-sijil').classList.remove('hidden');
+            
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('cert-date').innerText = new Date().toLocaleDateString('ms-MY', options);
+
+            const origSvg = document.getElementById('live-canvas-svg');
+            const certPreview = document.getElementById('cert-preview-svg');
+            certPreview.innerHTML = origSvg.innerHTML;
+            certPreview.setAttribute('viewBox', '50 60 500 200');
+        }
+
+        function closeModal() {
+            playClickSound();
+            document.getElementById('modal-sijil').classList.add('hidden');
+        }
+
+        function printCertificate() {
+            playClickSound();
+            const name = document.getElementById('cert-student-name').value.trim() || "Pahlawan Cilik Seni";
+            const printWindow = window.open('', '_blank');
+            const dateStr = document.getElementById('cert-date').innerText;
+            const svgMarkup = document.getElementById('cert-preview-svg').outerHTML;
+
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Sijil Pahlawan Seni - ${name}</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+                    <style>
+                        body {
+                            font-family: 'Plus Jakarta Sans', sans-serif;
+                            text-align: center;
+                            padding: 40px;
+                            background-color: #fcfcfc;
+                            color: #333;
+                        }
+                        .border-box {
+                            border: 10px double #78350f;
+                            padding: 30px;
+                            background-color: #fff;
+                            border-radius: 8px;
+                            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                        }
+                        h1 { color: #451a03; font-size: 32px; margin-bottom: 5px; letter-spacing: 2px; }
+                        h3 { font-size: 14px; color: #a16207; margin-top: 0; letter-spacing: 4px; }
+                        .name { font-size: 26px; font-weight: bold; border-bottom: 2px solid #854d0e; display: inline-block; width: 80%; margin: 20px 0; padding-bottom: 5px; }
+                        p { font-size: 14px; line-height: 1.6; max-width: 600px; margin: 0 auto; }
+                        .preview { margin: 20px auto; max-width: 400px; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px; }
+                        .footer { display: flex; justify-content: space-between; margin-top: 40px; font-size: 11px; color: #78716c; width: 90%; margin-left: auto; margin-right: auto; }
+                        @media print {
+                            body { background-color: white; padding: 0; }
+                            .border-box { box-shadow: none; border: 10px double #78350f; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="border-box">
+                        <h1>SIJIL PENGHARGAAN</h1>
+                        <h3>PENDIDIKAN SENI VISUAL TAHUN 3</h3>
+                        <p style="margin-top:20px;">Sijil ini dengan sukacitanya dianugerahkan kepada:</p>
+                        <div class="name">${name}</div>
+                        <p>Kerana telah berjaya membina dan memahami seni kraf tradisional <strong>Parang Ilang</strong> yang kaya dengan Bahasa Seni Visual (Jalinan, Bentuk, Imbangan, dan Kepelbagaian) melalui aplikasi pembelajaran interaktif.</p>
+                        
+                        <div class="preview">
+                            ${svgMarkup}
+                        </div>
+
+                        <div class="footer">
+                            <div style="text-align:left;">
+                                <strong>Disediakan Oleh:</strong><br>Aplikasi Interaktif Kraf Parang Ilang
+                            </div>
+                            <div style="text-align:right;">
+                                <strong>Tarikh Aktiviti:</strong><br>${dateStr}
+                            </div>
+                        </div>
+                    </div>
+                    <script>
+                        window.onload = function() {
+                            window.print();
+                            window.close();
+                        }
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        window.onload = function () {
+            updateCanvas();
+        };
+    </script>
+</body>
+</html>
